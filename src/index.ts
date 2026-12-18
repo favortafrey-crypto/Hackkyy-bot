@@ -37,17 +37,13 @@ app.message(':wave:', async ({ message, say }) => {
     await say(`Hey, what's up?, <@${message.user}>`);
   }
 });
-app.message(':sob:',':sad-pf:',':blob-sad:', async ({ message, say }) => {
-  // Handle only newly posted messages here
-  if (
-    message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
-    message.subtype === 'file_share' ||
-    message.subtype === 'thread_broadcast'
-  ) {
-    await say(`it's okay, it'll get better., <@${message.user}>`);
-  }
+
+app.message(/:(sob|sad-pf|blob-sad):/, async ({ message, say }) => {
+    if (message.subtype === undefined && message.user) {
+        await say(`It's okay, it'll get better. <@${message.user}>`);
+    }
 });
+
 app.command('/echo', async ({ command, ack, respond }) => {
 
     await ack();
